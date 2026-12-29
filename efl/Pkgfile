@@ -1,0 +1,73 @@
+description="Enlightenment Foundation Libraries"
+url="https://www.enlightenment.org/"
+
+packager="Paul BOREL <paul.borel@gmail.com>"
+contributors=""
+
+license="BSD"
+
+name=efl
+version=1.29.0
+release=1
+
+PKGMK_GROUPS=(devel)
+
+makedepends=(
+  meson ninja pkgconf gettext
+  openssl.devel lz4 zlib.devel
+  glib.devel xorg-fontconfig
+  fribidi harfbuzz
+  libjpeg-turbo libpng giflib
+  libtiff libwebp
+  avahi systemd.devel
+  libsndfile util-linux.devel
+  luajit poppler openjpeg
+  librsvg libspectre libraw
+  xorg-libdrm libinput libxkbcommon
+  gstreamer gstreamer-plugins-base
+  mesa wayland wayland-protocols
+  pulseaudio.devel pipewire.devel
+  xorg-libx11 xorg-libxext
+  xorg-libxrender xorg-libxfixes
+  xorg-libxcursor xorg-libxinerama
+  xorg-libxi xorg-libxrandr
+  xorg-libxcomposite xorg-libxdamage
+  xorg-libxscrnsaver xorg-libxpresent
+  libxcb xcb-util xcb-util-keysyms
+  xcb-util-image xcb-util-renderutil
+  xcb-util-wm xorgproto
+)
+
+source=(https://download.enlightenment.org/rel/libs/efl/efl-$version.tar.xz)
+
+PKGMK_MESON_OPTIONS="
+  -Dbuild-examples=false
+  -Dembedded-lz4=false
+  -Dembedded-libunibreak=true
+  -Dcrypto=openssl
+  -Dnetwork-backend=none
+  -Devas-loaders-disabler=json
+  -Decore-imf-loaders-disabler=ibus,scim
+  -Dopengl=es-egl
+  -Dbindings=cxx
+  -Dinput=true
+  -Daudio=true
+  -Dv4l2=true
+  -Deeze=true
+  -Dsystemd=true
+  -Dx11=true
+  -Dxpresent=true
+  -Dxinput2=true
+  -Dxinput22=true
+  -Dwl=true
+  -Ddrm=true
+  -Dgstreamer=true
+  -Dpulseaudio=true
+  -Dpipewire=true
+  -Dharfbuzz=true
+  -Dfribidi=true
+  -Dglib=true
+  -Dnative-arch-optimization=false
+"
+
+build=meson
