@@ -19,6 +19,11 @@ makedepends=(
   fribidi harfbuzz
   libjpeg-turbo libpng giflib
   libtiff libwebp
+  libavif libavif.devel
+  libheif libheif.devel
+  libaom libaom.devel
+  libjxl libjxl.devel
+  highway highway.devel
   avahi systemd.devel
   libsndfile util-linux.devel
   luajit poppler openjpeg
@@ -50,6 +55,7 @@ PKGMK_MESON_OPTIONS="
   -Decore-imf-loaders-disabler=ibus,scim
   -Dopengl=es-egl
   -Dbindings=cxx
+  -Dlua-interpreter=luajit
   -Dinput=true
   -Daudio=true
   -Dv4l2=true
