@@ -1,0 +1,60 @@
+description="Enlightenment Window Manager"
+url="https://www.enlightenment.org/"
+
+packager="Paul BOREL <paul.borel@gmail.com>"
+contributors=""
+
+license="BSD"
+
+name=enlightenment
+version=0.28.0
+release=1
+
+makedepends=(
+  meson ninja pkgconf gettext
+  efl efl.devel
+  libinput.devel
+  luajit.devel
+  libsndfile.devel
+  flac.devel
+  libogg.devel
+  libvorbis.devel
+  opus.devel
+  pam.devel
+  libexif.devel
+  bluez.devel
+  systemd.devel
+  wayland.devel
+  wayland-protocols.devel
+  libxkbcommon.devel
+  util-linux.devel
+  xorg-libdrm.devel
+  xorg-xwayland
+  pulseaudio.devel
+  pipewire pipewire.devel
+)
+
+PKGMK_DEPENDS=(
+  xorg-xwayland
+  udisks2
+)
+
+source=(https://download.enlightenment.org/rel/apps/enlightenment/enlightenment-$version.tar.xz)
+
+PKGMK_MESON_OPTIONS="
+  -Dwl=true
+  -Dwl-drm=true
+  -Dwl-x11=true
+  -Dxwayland=true
+  -Dpam=true
+  -Dlibexif=true
+  -Delput=true
+  -Ddevice-udev=true
+  -Dmount-udisks=true
+  -Dmount-eeze=false
+  -Dsystemd=true
+  -Dbluez5=true
+  -Dmixer=true
+"
+
+build=meson
