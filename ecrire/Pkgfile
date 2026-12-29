@@ -1,0 +1,20 @@
+description="Enlightenment text editor"
+url="https://www.enlightenment.org/about-ecrire"
+
+packager="Paul BOREL <paul.borel@gmail.com>"
+contributors=""
+
+license="GPL"
+
+name=ecrire
+version=0.2.0
+release=1
+
+makedepends=(
+  meson ninja pkgconf gettext
+  efl efl.devel
+)
+
+source=(https://download.enlightenment.org/rel/apps/ecrire/ecrire-$version.tar.xz)
+
+build=meson
