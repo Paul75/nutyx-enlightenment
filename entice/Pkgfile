@@ -1,0 +1,21 @@
+description="EFL image viewer"
+url="https://www.enlightenment.org/about-entice"
+
+packager="Paul BOREL <paul.borel@gmail.com>"
+contributors=""
+
+license="BSD"
+
+name=entice
+version=0.1.0
+release=1
+
+makedepends=(
+  meson ninja pkgconf gettext
+  efl efl.devel
+  libexif.devel
+)
+
+source=(https://download.enlightenment.org/rel/apps/entice/entice-$version.tar.xz)
+
+build=meson
