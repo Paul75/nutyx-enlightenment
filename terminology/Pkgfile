@@ -1,0 +1,50 @@
+description="EFL terminal emulator"
+url="https://www.enlightenment.org/about-terminology"
+
+packager="Paul BOREL <paul.borel@gmail.com>"
+contributors=""
+
+license="BSD"
+
+name=terminology
+version=1.14.0
+release=1
+
+makedepends=(
+  meson ninja pkgconf gettext
+  dbus.devel
+  libsndfile.devel
+  pipewire.devel
+  pulseaudio.devel
+  systemd.devel
+  flac.devel
+  libogg.devel
+  libvorbis.devel
+  opus.devel
+  python
+  efl efl.devel
+  libunwind.devel
+  glib.devel
+  libjpeg-turbo.devel
+  lz4.devel
+  luajit.devel
+  pcre2.devel
+  libpng.devel
+  freetype.devel
+  xorg-fontconfig.devel
+  fribidi.devel
+  harfbuzz.devel
+  wayland.devel
+  libxcb.devel
+  xorg-libx11.devel
+  libxcb.devel
+  libxkbcommon.devel
+  libinput.devel
+  xorgproto xorgproto.devel
+  xorg-libxau.devel
+  xorg-libxdmcp.devel
+)
+
+source=(https://download.enlightenment.org/rel/apps/terminology/terminology-$version.tar.xz)
+
+build=meson
