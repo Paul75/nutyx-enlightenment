@@ -1,0 +1,21 @@
+description="EFL image viewer and editor"
+url="https://www.enlightenment.org/about-ephoto"
+
+packager="Paul BOREL <paul.borel@gmail.com>"
+contributors=""
+
+license="BSD"
+
+name=ephoto
+version=1.6.0
+release=1
+
+makedepends=(
+  meson ninja pkgconf
+  efl efl.devel
+  libexif.devel
+)
+
+source=(https://download.enlightenment.org/rel/apps/ephoto/ephoto-$version.tar.xz)
+
+build=meson
