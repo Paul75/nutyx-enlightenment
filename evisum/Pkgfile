@@ -1,0 +1,20 @@
+description="Enlightenment system monitor"
+url="https://www.enlightenment.org/about-evisum"
+
+packager="Paul BOREL <paul.borel@gmail.com>"
+contributors=""
+
+license="BSD"
+
+name=evisum
+version=3.0.0
+release=1
+
+makedepends=(
+  meson ninja pkgconf gettext
+  efl efl.devel
+)
+
+source=(https://download.enlightenment.org/rel/apps/evisum/evisum-$version.tar.xz)
+
+build=meson
