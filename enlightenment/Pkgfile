@@ -8,30 +8,19 @@ license="BSD"
 
 name=enlightenment
 version=0.28.0
-release=1
+release=2
 
 makedepends=(
-  meson ninja pkgconf gettext
-  efl efl.devel
-  libinput.devel
-  luajit.devel
-  libsndfile.devel
-  flac.devel
-  libogg.devel
-  libvorbis.devel
-  opus.devel
-  pam.devel
-  libexif.devel
-  bluez.devel
-  systemd.devel
-  wayland.devel
-  wayland-protocols.devel
-  libxkbcommon.devel
-  util-linux.devel
-  xorg-libdrm.devel
-  xorg-xwayland
-  pulseaudio.devel
-  pipewire pipewire.devel
+  meson ninja pkgconf gettext efl
+  libinput luajit libsndfile
+  flac libogg libvorbis opus
+  pam libexif bluez
+  systemd
+  wayland wayland-protocols
+  libxkbcommon
+  util-linux
+  xorg-libdrm xorg-xwayland
+  pulseaudio pipewire
 )
 
 PKGMK_DEPENDS=(
