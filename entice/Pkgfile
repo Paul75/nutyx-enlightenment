@@ -8,12 +8,12 @@ license="BSD"
 
 name=entice
 version=0.1.0
-release=1
+release=2
 
 makedepends=(
   meson ninja pkgconf gettext
-  efl efl.devel
-  libexif.devel
+  efl
+  libexif
 )
 
 source=(https://download.enlightenment.org/rel/apps/entice/entice-$version.tar.xz)
