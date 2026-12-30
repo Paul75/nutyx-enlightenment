@@ -8,7 +8,7 @@ contributors=""
 
 name=entrance
 version=3.0.2
-release=1
+release=2
 
 makedepends=(
   meson ninja pkgconf gettext
