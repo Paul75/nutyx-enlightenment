@@ -8,41 +8,39 @@ license="BSD"
 
 name=terminology
 version=1.14.0
-release=1
+release=2
 
 makedepends=(
+  # Build tools
   meson ninja pkgconf gettext
-  dbus.devel
-  libsndfile.devel
-  pipewire.devel
-  pulseaudio.devel
-  systemd.devel
-  flac.devel
-  libogg.devel
-  libvorbis.devel
-  opus.devel
   python
-  efl efl.devel
-  libunwind.devel
-  glib.devel
-  libjpeg-turbo.devel
-  lz4.devel
-  luajit.devel
-  pcre2.devel
-  libpng.devel
-  freetype.devel
-  xorg-fontconfig.devel
-  fribidi.devel
-  harfbuzz.devel
-  wayland.devel
-  libxcb.devel
-  xorg-libx11.devel
-  libxcb.devel
-  libxkbcommon.devel
-  libinput.devel
-  xorgproto xorgproto.devel
-  xorg-libxau.devel
-  xorg-libxdmcp.devel
+
+  # EFL
+  efl
+
+  # System and audio
+  dbus systemd
+  pipewire pulseaudio
+  libsndfile flac libogg libvorbis opus
+
+  # Core libraries
+  glib
+  libunwind
+  pcre2
+  lz4
+  luajit
+
+  # Graphics and fonts
+  libjpeg-turbo libpng
+  freetype xorg-fontconfig
+  fribidi harfbuzz
+
+  # Display and input
+  wayland
+  libinput libxkbcommon
+  libxcb xorg-libx11
+  xorg-libxau xorg-libxdmcp
+  xorgproto
 )
 
 source=(https://download.enlightenment.org/rel/apps/terminology/terminology-$version.tar.xz)
