@@ -8,11 +8,11 @@ license="GPL"
 
 name=ecrire
 version=0.2.0
-release=1
+release=2
 
 makedepends=(
   meson ninja pkgconf gettext
-  efl efl.devel
+  efl
 )
 
 source=(https://download.enlightenment.org/rel/apps/ecrire/ecrire-$version.tar.xz)
