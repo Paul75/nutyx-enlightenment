@@ -458,9 +458,6 @@ lrwxrwxrwx	root/root	usr/lib/libexactness_play.so.1 -> libexactness_play.so.1.29
 lrwxrwxrwx	root/root	usr/lib/libexactness_record.so -> libexactness_record.so.1
 lrwxrwxrwx	root/root	usr/lib/libexactness_record.so.1 -> libexactness_record.so.1.29.0
 -rwxr-xr-x	root/root	usr/lib/libexactness_record.so.1.29.0
-drwxr-xr-x	root/root	usr/lib/systemd/
-drwxr-xr-x	root/root	usr/lib/systemd/user/
--rw-r--r--	root/root	usr/lib/systemd/user/ethumb.service
 drwxr-xr-x	root/root	usr/share/
 drwxr-xr-x	root/root	usr/share/applications/
 -rw-r--r--	root/root	usr/share/applications/elementary_config.desktop

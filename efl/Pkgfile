@@ -8,30 +8,28 @@ license="BSD"
 
 name=efl
 version=1.29.0
-release=1
-
-PKGMK_GROUPS=(devel)
+release=2
 
 makedepends=(
   meson ninja pkgconf gettext
-  openssl.devel lz4 zlib.devel
-  glib.devel xorg-fontconfig
+  openssl lz4 zlib
+  glib xorg-fontconfig
   fribidi harfbuzz
   libjpeg-turbo libpng giflib
   libtiff libwebp
-  libavif libavif.devel
-  libheif libheif.devel
-  libaom libaom.devel
-  libjxl libjxl.devel
-  highway highway.devel
-  avahi systemd.devel
-  libsndfile util-linux.devel
-  luajit luajit.devel poppler openjpeg
+  libavif
+  libheif
+  libaom
+  libjxl
+  highway
+  avahi systemd
+  libsndfile util-linux
+  luajit poppler openjpeg
   librsvg libspectre libraw
   xorg-libdrm libinput libxkbcommon
   gstreamer gstreamer-plugins-base
   mesa wayland wayland-protocols
-  pulseaudio.devel pipewire.devel
+  pulseaudio pipewire
   xorg-libx11 xorg-libxext
   xorg-libxrender xorg-libxfixes
   xorg-libxcursor xorg-libxinerama
