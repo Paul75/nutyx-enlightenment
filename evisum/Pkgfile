@@ -8,11 +8,10 @@ license="BSD"
 
 name=evisum
 version=3.0.0
-release=1
+release=2
 
 makedepends=(
-  meson ninja pkgconf gettext
-  efl efl.devel
+  meson ninja pkgconf gettext efl
 )
 
 source=(https://download.enlightenment.org/rel/apps/evisum/evisum-$version.tar.xz)
