@@ -8,12 +8,10 @@ license="BSD"
 
 name=ephoto
 version=1.6.0
-release=1
+release=2
 
 makedepends=(
-  meson ninja pkgconf
-  efl efl.devel
-  libexif.devel
+  meson ninja pkgconf efl libexif
 )
 
 source=(https://download.enlightenment.org/rel/apps/ephoto/ephoto-$version.tar.xz)
