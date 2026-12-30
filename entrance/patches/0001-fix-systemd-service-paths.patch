@@ -1,0 +1,19 @@
+diff --git a/meson.build b/meson.build
+index cf78c95..8e9a4e3 100644
+--- a/meson.build
++++ b/meson.build
+@@ -104,10 +104,13 @@ configure_file(input  : 'data/entrance.conf.in',
+ systemd = dependency('systemd', required: false)
+ if has_logind and systemd.found()
+ 	systemd_system_unit_dir = systemd.get_variable(pkgconfig : 'systemdsystemunitdir')
++	service_cfg = configuration_data()
++	service_cfg.set('PACKAGE_LIB_DIR', dir_lib)
++	service_cfg.set('PACKAGE_SBIN_DIR', dir_sbin)
+ 	configure_file(input  : 'data/entrance.service.in',
+                        output : 'entrance.service',
+                        install_dir : systemd_system_unit_dir,
+-                       configuration : cfg
++                       configuration : service_cfg
+ 	)
+ endif
+ if has_pam

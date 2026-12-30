@@ -22,10 +22,18 @@ PKGMK_MESON_OPTIONS="
   -Dlogind=true
 "
 
-source=(https://github.com/wltjr/entrance/archive/be0c9110c33f2b3fd76db3d42cd71058e9fe2b8a.tar.gz)
+source=(
+  https://github.com/wltjr/entrance/archive/be0c9110c33f2b3fd76db3d42cd71058e9fe2b8a.tar.gz
+  patches/0001-fix-systemd-service-paths.patch
+  patches/0002-fix-systemd-restart-syntax.patch
+)
 
 prepare() {
   mv entrance-be0c9110c33f2b3fd76db3d42cd71058e9fe2b8a entrance-$version
+
+  cd entrance-$version
+  patch -p1 < ../0001-fix-systemd-service-paths.patch
+  patch -p1 < ../0002-fix-systemd-restart-syntax.patch
 }
 
 build=meson

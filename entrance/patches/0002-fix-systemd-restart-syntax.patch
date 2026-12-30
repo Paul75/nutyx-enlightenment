@@ -1,0 +1,13 @@
+diff --git a/data/entrance.service.in b/data/entrance.service.in
+index 240ce1b..f728a62 100644
+--- a/data/entrance.service.in
++++ b/data/entrance.service.in
+@@ -8,7 +8,7 @@ After=systemd-user-sessions.service getty@tty1.service plymouth-quit.service
+ Environment="LD_LIBRARY_PATH=@PACKAGE_LIB_DIR@"
+ IgnoreSIGPIPE=no
+ ExecStart=@PACKAGE_SBIN_DIR@/entrance --nodaemon
+-Restart= always
++Restart=always
+ StandardOutput=syslog
+ StandardError=inherit
+ 
