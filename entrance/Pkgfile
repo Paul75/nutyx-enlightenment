@@ -1,0 +1,31 @@
+description="EFL based display manager for X11 and Wayland sessions"
+url="https://github.com/wltjr/entrance"
+
+license="GPL-3.0"
+
+packager="Paul BOREL <paul.borel@gmail.com>"
+contributors=""
+
+name=entrance
+version=3.0.2
+release=1
+
+makedepends=(
+  meson ninja pkgconf gettext
+  efl libxcb
+  pam systemd libxcrypt
+)
+
+PKGMK_MESON_OPTIONS="
+  -Dpam=true
+  -Dnls=true
+  -Dlogind=true
+"
+
+source=(https://github.com/wltjr/entrance/archive/be0c9110c33f2b3fd76db3d42cd71058e9fe2b8a.tar.gz)
+
+prepare() {
+  mv entrance-be0c9110c33f2b3fd76db3d42cd71058e9fe2b8a entrance-$version
+}
+
+build=meson
