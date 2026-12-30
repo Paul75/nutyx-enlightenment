@@ -9,11 +9,10 @@ license="BSD"
  
 name=rage
 version=0.4.0
-release=1
+release=2
 
 makedepends=(
-  meson ninja pkgconf
-  efl efl.devel
+  meson ninja pkgconf efl
 )
 
 source=(https://download.enlightenment.org/rel/apps/rage/rage-$version.tar.xz)
