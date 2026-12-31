@@ -8,7 +8,7 @@ contributors=""
 
 name=entrance
 version=3.0.2
-release=3
+release=4
 
 makedepends=(
   meson ninja pkgconf gettext
@@ -26,6 +26,7 @@ source=(
   https://github.com/wltjr/entrance/archive/be0c9110c33f2b3fd76db3d42cd71058e9fe2b8a.tar.gz
   patches/0001-fix-systemd-service-paths.patch
   patches/0002-fix-systemd-restart-syntax.patch
+  patches/0003-fix-pam-session-lifecycle.patch
 )
 
 prepare() {
@@ -34,6 +35,7 @@ prepare() {
   cd entrance-$version
   patch -p1 < ../0001-fix-systemd-service-paths.patch
   patch -p1 < ../0002-fix-systemd-restart-syntax.patch
+  patch -p1 < ../0003-fix-pam-session-lifecycle.patch
 }
 
 build=meson

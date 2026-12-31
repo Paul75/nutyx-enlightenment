@@ -1,0 +1,93 @@
+--- a/src/daemon/entrance_pam.c
++++ b/src/daemon/entrance_pam.c
+@@ -125,6 +125,7 @@
+      {
+        pam_setcred(_pams[id]->handle, PAM_DELETE_CRED);
+        entrance_pam_end(id);
++       return 1;
+      }
+    _pams[id]->opened = EINA_TRUE;
+    return 0;
+--- a/src/daemon/entrance_session.c
++++ b/src/daemon/entrance_session.c
+@@ -3,6 +3,8 @@
+ #include <time.h>
+ #include <unistd.h>
+ #include <grp.h>
++#include <errno.h>
++#include <signal.h>
+ #ifndef HAVE_PAM
+ #include <shadow.h>
+ #include <crypt.h>
+@@ -151,6 +153,9 @@
+           }
+         
+ #ifdef HAVE_PAM
++        /* pam_systemd reads session variables when opening the session */
++        _entrance_session_pam_env_set(id, pwd, session, cookie, is_wayland);
++
+         /* Open PAM session in child process */
+         if (entrance_pam_session_open(id))
+           {
+@@ -158,8 +163,6 @@
+              exit(1);
+           }
+ 
+-        _entrance_session_pam_env_set(id, pwd, session, cookie, is_wayland);
+-
+         /* Retrieve final PAM environment with our vars */
+         env = entrance_pam_env_list_get(id);
+ #else
+@@ -218,6 +221,39 @@
+                  pwd->pw_name);
+         if (-1 == system(buf))
+           PT("Error on session start command");
++#ifdef HAVE_PAM
++        pid_t user_pid = fork();
++        if (user_pid < 0)
++          {
++             entrance_pam_session_close(id);
++             entrance_pam_end(id);
++             entrance_pam_shutdown(id);
++             _exit(1);
++          }
++
++        if (user_pid > 0)
++          {
++             int status;
++             pid_t result;
++
++             signal(SIGTERM, SIG_DFL);
++             signal(SIGINT, SIG_DFL);
++
++             do
++               {
++                  result = waitpid(user_pid, &status, 0);
++               }
++             while (result < 0 && errno == EINTR);
++
++             if (result < 0)
++               PT("Error waiting for session process");
++
++             entrance_pam_session_close(id);
++             entrance_pam_end(id);
++             entrance_pam_shutdown(id);
++             _exit(result < 0 ? 1 : 0);
++          }
++#endif
+         if(entrance_session_userid_set(pwd)) return;
+         _entrance_session_cookie_add(_sessions[id]->mcookie, _sessions[id]->display,
+                                  entrance_config->command.xauth_path, cookie);
+@@ -227,12 +263,6 @@
+              return;
+           }
+         
+-        /* Clean up PAM in child before exec */
+-#ifdef HAVE_PAM
+-        entrance_pam_session_close(id);
+-        entrance_pam_end(id);
+-        entrance_pam_shutdown(id);
+-#endif
+         
+         snprintf(buf, sizeof(buf), "%s/.entrance_session.log", pwd->pw_dir);
+         if (-1 == remove(buf))
