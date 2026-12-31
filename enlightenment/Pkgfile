@@ -26,6 +26,8 @@ makedepends=(
 PKGMK_DEPENDS=(
   xorg-xwayland
   udisks2
+  xorg-setxkbmap
+  xkeyboard-config
 )
 
 PKGMK_LOCALES=(
