@@ -8,7 +8,7 @@ license="BSD"
 
 name=enlightenment
 version=0.28.0
-release=2
+release=3
 
 makedepends=(
   meson ninja pkgconf gettext efl
@@ -26,6 +26,26 @@ makedepends=(
 PKGMK_DEPENDS=(
   xorg-xwayland
   udisks2
+)
+
+PKGMK_LOCALES=(
+  af an ar as
+  az be bg bs
+  ca cs cy da
+  de el es fi
+  fr ga gl gn
+  he hi hr hu
+  ia id is it
+  ja ka kk km
+  kn ko lt lv
+  mk ml mr ms
+  my nl nn oc
+  or pa pt pl
+  rm ro ru rw
+  si sq sk sl
+  sr sv ta te
+  th tr uk ur
+  uz vi xh zh
 )
 
 source=(https://download.enlightenment.org/rel/apps/enlightenment/enlightenment-$version.tar.xz)
