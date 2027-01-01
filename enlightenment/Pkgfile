@@ -7,8 +7,8 @@ contributors=""
 license="BSD"
 
 name=enlightenment
-version=0.28.0
-release=3
+version=0.28.1
+release=1
 
 makedepends=(
   meson ninja pkgconf gettext efl
