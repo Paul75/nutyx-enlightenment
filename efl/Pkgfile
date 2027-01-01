@@ -7,8 +7,8 @@ contributors=""
 license="BSD"
 
 name=efl
-version=1.29.0
-release=2
+version=1.29.1
+release=1
 
 makedepends=(
   meson ninja pkgconf gettext
