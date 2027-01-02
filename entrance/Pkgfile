@@ -8,7 +8,7 @@ contributors=""
 
 name=entrance
 version=3.0.2
-release=4
+release=5
 
 makedepends=(
   meson ninja pkgconf gettext
@@ -21,6 +21,8 @@ PKGMK_MESON_OPTIONS="
   -Dnls=true
   -Dlogind=true
 "
+
+PKGMK_GROUPS=()
 
 source=(
   https://github.com/wltjr/entrance/archive/be0c9110c33f2b3fd76db3d42cd71058e9fe2b8a.tar.gz
