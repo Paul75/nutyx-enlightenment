@@ -8,7 +8,7 @@ license="BSD"
 
 name=enlightenment
 version=0.28.1
-release=1
+release=2
 
 makedepends=(
   meson ninja pkgconf gettext efl
@@ -21,33 +21,6 @@ makedepends=(
   util-linux
   xorg-libdrm xorg-xwayland
   pulseaudio pipewire
-)
-
-PKGMK_DEPENDS=(
-  xorg-xwayland
-  udisks2
-  xorg-setxkbmap
-  xkeyboard-config
-)
-
-PKGMK_LOCALES=(
-  af an ar as
-  az be bg bs
-  ca cs cy da
-  de el es fi
-  fr ga gl gn
-  he hi hr hu
-  ia id is it
-  ja ka kk km
-  kn ko lt lv
-  mk ml mr ms
-  my nl nn oc
-  or pa pt pl
-  rm ro ru rw
-  si sq sk sl
-  sr sv ta te
-  th tr uk ur
-  uz vi xh zh
 )
 
 source=(https://download.enlightenment.org/rel/apps/enlightenment/enlightenment-$version.tar.xz)
